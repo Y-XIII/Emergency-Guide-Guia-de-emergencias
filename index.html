@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Guía de actuación tras un terremoto: qué hacer para protegerte, números de emergencia y búsqueda de desaparecidos.">
+<title>Guía de actuación tras un terremoto · Venezuela</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0C1117;
+    --card: #141920;
+    --border: #1E2530;
+    --text: #D4DAE4;
+    --muted: #7A8494;
+    --danger: #E63946;
+    --caution: #F4A261;
+    --info: #48B2E8;
+    --safe: #2DC653;
+    --purple: #A37FBF;
+    --white: #FFFFFF;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+    min-height: 100vh;
+  }
+
+  .page {
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 20px 16px 40px;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    text-align: center;
+    padding-bottom: 20px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .badge-live {
+    display: inline-block;
+    background: rgba(230, 57, 70, .12);
+    border: 1px solid rgba(230, 57, 70, .45);
+    border-radius: 7px;
+    padding: 5px 13px;
+    margin-bottom: 14px;
+    color: var(--danger);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+  }
+
+  .badge-live::before { content: "🔴 "; }
+
+  h1 {
+    color: var(--white);
+    font-size: clamp(24px, 6vw, 30px);
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    line-height: 1.1;
+    margin-bottom: 6px;
+  }
+
+  .subtitle {
+    color: var(--muted);
+    font-size: 12px;
+    margin-bottom: 16px;
+  }
+
+  /* ── SHARE BUTTON ── */
+  .share-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: rgba(72, 178, 232, .12);
+    border: 1px solid rgba(72, 178, 232, .45);
+    border-radius: 8px;
+    padding: 9px 18px;
+    color: var(--info);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background .15s, transform .1s;
+    text-decoration: none;
+    letter-spacing: .02em;
+  }
+
+  .share-btn:hover { background: rgba(72, 178, 232, .2); }
+  .share-btn:active { transform: scale(.97); }
+
+  .share-btn svg {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .share-toast {
+    display: inline-block;
+    margin-left: 10px;
+    background: rgba(45, 198, 83, .15);
+    border: 1px solid rgba(45, 198, 83, .4);
+    color: var(--safe);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 6px;
+    opacity: 0;
+    transition: opacity .3s;
+    vertical-align: middle;
+  }
+
+  .share-toast.visible { opacity: 1; }
+
+  /* ── TLDR STRIP ── */
+  .tldr {
+    background: #171E28;
+    border: 1px solid #1E2B3A;
+    border-radius: 10px;
+    padding: 13px 15px;
+    margin-bottom: 14px;
+  }
+
+  .tldr-label {
+    color: var(--info);
+    font-size: 10px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: .12em;
+    margin-bottom: 9px;
+  }
+
+  .tldr-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 6px;
+    font-size: 12.5px;
+  }
+
+  .tldr-row .em { font-size: 15px; width: 20px; flex-shrink: 0; }
+
+  /* ── CARDS ── */
+  .card {
+    background: var(--card);
+    border-left: 4px solid transparent;
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-bottom: 10px;
+  }
+
+  .card-header {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 11px;
+  }
+
+  .card-icon { font-size: 20px; line-height: 1; }
+
+  .card-tag {
+    font-size: 10px;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: .14em;
+  }
+
+  .card-title {
+    color: var(--white);
+    font-weight: 800;
+    font-size: 15px;
+    margin-bottom: 7px;
+  }
+
+  .card-body {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.55;
+  }
+
+  /* ── DOT LIST ── */
+  .dot-list { list-style: none; }
+
+  .dot-list li {
+    display: flex;
+    gap: 9px;
+    margin-bottom: 5px;
+    align-items: flex-start;
+    font-size: 12.5px;
+    line-height: 1.45;
+  }
+
+  .dot-list li::before {
+    content: "▸";
+    font-size: 11px;
+    margin-top: 2px;
+    flex-shrink: 0;
+  }
+
+  /* ── NUMBERED LIST ── */
+  .num-list { list-style: none; }
+
+  .num-list li {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 7px;
+    align-items: flex-start;
+    counter-increment: step;
+    font-size: 12.5px;
+    line-height: 1.4;
+  }
+
+  .num-badge {
+    font-size: 10px;
+    font-weight: 800;
+    min-width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  /* ── INSET BOXES ── */
+  .inset {
+    border-radius: 8px;
+    padding: 11px;
+    margin-bottom: 10px;
+  }
+
+  .inset-title {
+    font-weight: 900;
+    font-size: 13px;
+    margin-bottom: 4px;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+  }
+
+  .inset-body {
+    font-size: 11.5px;
+    line-height: 1.5;
+  }
+
+  /* ── HALF GRID ── */
+  .half-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 10px;
+  }
+
+  .half-box {
+    border-radius: 8px;
+    padding: 10px;
+  }
+
+  .half-box-label {
+    font-weight: 900;
+    font-size: 11px;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+  }
+
+  .half-box-body { font-size: 11.5px; line-height: 1.6; }
+
+  /* ── PHONE LIST ── */
+  .phone-list { list-style: none; }
+
+  .phone-list li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 7px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .phone-list li:last-child { border-bottom: none; }
+
+  .phone-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12.5px;
+  }
+
+  .phone-em { font-size: 16px; }
+
+  .phone-num {
+    font-weight: 900;
+    font-size: 14px;
+    letter-spacing: .03em;
+    text-decoration: none;
+    color: var(--danger);
+  }
+
+  .phone-num:hover { text-decoration: underline; }
+
+  /* ── DESAPARECIDOS BLOCK ── */
+  .missing-block {
+    background: rgba(163, 127, 191, .1);
+    border: 1px solid rgba(163, 127, 191, .45);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-bottom: 14px;
+  }
+
+  .missing-header {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 10px;
+  }
+
+  .missing-em { font-size: 22px; line-height: 1; }
+
+  .missing-tag {
+    color: var(--purple);
+    font-size: 10px;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: .14em;
+  }
+
+  .missing-title {
+    color: var(--white);
+    font-weight: 800;
+    font-size: 15px;
+    margin-bottom: 8px;
+  }
+
+  .missing-body {
+    color: var(--text);
+    font-size: 13px;
+    line-height: 1.6;
+    margin-bottom: 13px;
+  }
+
+  .missing-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(163, 127, 191, .18);
+    border: 1px solid rgba(163, 127, 191, .5);
+    border-radius: 8px;
+    padding: 12px 14px;
+    text-decoration: none;
+    gap: 10px;
+    transition: background .15s;
+  }
+
+  .missing-link:hover { background: rgba(163, 127, 191, .28); }
+
+  .missing-link-title {
+    color: #C9A8E0;
+    font-weight: 800;
+    font-size: 13px;
+    margin-bottom: 3px;
+  }
+
+  .missing-link-sub { color: #8A6FA0; font-size: 11px; }
+
+  .missing-arrow { color: var(--purple); font-size: 20px; flex-shrink: 0; }
+
+  /* ── CROSS LIST ── */
+  .cross-list { list-style: none; }
+
+  .cross-list li {
+    display: flex;
+    gap: 9px;
+    margin-bottom: 6px;
+    align-items: flex-start;
+    font-size: 12.5px;
+    line-height: 1.4;
+  }
+
+  .cross-list li::before {
+    content: "✕";
+    font-size: 13px;
+    flex-shrink: 0;
+    margin-top: 1px;
+    color: var(--danger);
+  }
+
+  /* ── DIVIDER ── */
+  .divider { height: 1px; background: var(--border); margin: 10px 0; }
+
+  /* ── FOOTER ── */
+  .footer {
+    text-align: center;
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+    color: #3E4A5A;
+    font-size: 11px;
+    line-height: 1.8;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 360px) {
+    .half-grid { grid-template-columns: 1fr; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<main class="page">
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="badge-live">Emergencia activa · Comparte</div>
+    <h1>Guía de actuación<br>tras un terremoto</h1>
+    <p class="subtitle">Guía para prevenir daños tras la emergencia</p>
+
+    <button class="share-btn" onclick="compartir()">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+      Compartir esta guía
+    </button>
+    <span class="share-toast" id="toast">¡Enlace copiado!</span>
+  </header>
+
+  <!-- TL;DR -->
+  <div class="tldr">
+    <div class="tldr-label">Lo más importante · De un vistazo</div>
+    <div class="tldr-row"><span class="em">🥾</span> Calzado cerrado de suela dura para prevenir heridas y contaminación</div>
+    <div class="tldr-row"><span class="em">😷</span> Mascarilla o tela húmeda sobre boca y nariz</div>
+    <div class="tldr-row"><span class="em">🏚️</span> Edificios: de preferencia, no entres, si es imperativo revisa las indicaciones de seguridad</div>
+    <div class="tldr-row"><span class="em">🔥</span> Abre ventanas antes de encender nada para prevenir deflagraciones</div>
+    <div class="tldr-row"><span class="em">🏠</span> Revisa tu casa aunque no parezca dañada, algunos daños graves no se ven a primera vista </div>
+    <div class="tldr-row"><span class="em">💧</span> El agua del grifo puede estar contaminada evita beberla o hiérvela</div>
+    <div class="tldr-row"><span class="em">🎒</span> Silbato, linterna y nota con tus datos</div>
+  </div>
+
+  <!-- TELÉFONOS DE EMERGENCIA -->
+  <div class="card" style="border-left-color: var(--danger);">
+    <div class="card-header">
+      <span class="card-icon">📞</span>
+      <span class="card-tag" style="color: var(--danger);">Emergencias · Venezuela</span>
+    </div>
+    <div class="card-title">Números de emergencia</div>
+    <ul class="phone-list">
+      <li>
+        <div>
+          <span class="phone-label"><span class="phone-em">🚨</span> Sistema integrado de emergencias</span>
+          <div style="color:var(--muted);font-size:10.5px;padding-left:26px;margin-top:2px;">Disponible en numerosos estados y municipios. Sin cobertura uniforme.</div>
+        </div>
+        <a class="phone-num" href="tel:911">911</a>
+      </li>
+      <li>
+        <div>
+          <span class="phone-label"><span class="phone-em">⛑️</span> Protección Civil y otros servicios</span>
+          <div style="color:var(--muted);font-size:10.5px;padding-left:26px;margin-top:2px;">Muy utilizado en todo el país. Disponibilidad según el estado.</div>
+        </div>
+        <a class="phone-num" href="tel:171">171</a>
+      </li>
+    </ul>
+    <div style="background:rgba(244,162,97,.08);border:1px solid rgba(244,162,97,.3);border-radius:7px;padding:9px 11px;margin-top:10px;">
+      <p style="color:var(--caution);font-size:11px;line-height:1.6;">
+        Si ninguno funciona en tu zona, busca el teléfono local de Protección Civil, Bomberos o Policía.
+      </p>
+    </div>
+  </div>
+
+  <!-- DESAPARECIDOS -->
+  <div class="missing-block">
+    <div class="missing-header">
+      <span class="missing-em">🔍</span>
+      <span class="missing-tag">Personas desaparecidas</span>
+    </div>
+    <div class="missing-title">Muchas familias buscan a sus seres queridos</div>
+    <p class="missing-body">
+      Si dispones de conexión a Internet, consulta el listado de personas desaparecidas. Compartir la información o aportar datos verificados puede ayudar a reunir familias.
+    </p>
+    <a class="missing-link" href="https://desaparecidosterremotovenezuela.com/" target="_blank" rel="noopener">
+      <div>
+        <div class="missing-link-title">desaparecidosterremotovenezuela.com</div>
+        <div class="missing-link-sub">Registro y búsqueda de personas desaparecidas</div>
+      </div>
+      <span class="missing-arrow">→</span>
+    </a>
+  </div>
+
+  <!-- 1. CALZADO -->
+  <div class="card" style="border-left-color: var(--caution);">
+    <div class="card-header">
+      <span class="card-icon">🥾</span>
+      <span class="card-tag" style="color: var(--caution);">Antes de ponerte en pie</span>
+    </div>
+    <div class="card-title">Calzado cerrado · Suela gruesa</div>
+    <p class="card-body">
+      El suelo puede tener cristales rotos, clavos, escombros y tuberías reventadas.
+      <br><strong style="color: var(--caution);">Nunca descalzo ni chanclas.</strong>
+    </p>
+  </div>
+
+  <!-- 2. PULMONES -->
+  <div class="card" style="border-left-color: var(--caution);">
+    <div class="card-header">
+      <span class="card-icon">😷</span>
+      <span class="card-tag" style="color: var(--caution);">Protege tus pulmones</span>
+    </div>
+    <div class="card-title">Mascarilla o tela húmeda sobre boca y nariz</div>
+    <ul class="dot-list" style="--dot-color: var(--info);">
+      <li style="color: var(--text);"><span style="color: var(--info); font-size:11px; margin-top:2px; flex-shrink:0;">▸</span> Polvo de escombros (puede contener asbesto o sílice)</li>
+      <li style="color: var(--text);"><span style="color: var(--info); font-size:11px; margin-top:2px; flex-shrink:0;">▸</span> Bacterias de alcantarillado roto</li>
+      <li style="color: var(--text);"><span style="color: var(--info); font-size:11px; margin-top:2px; flex-shrink:0;">▸</span> Gases de tuberías dañadas</li>
+    </ul>
+  </div>
+
+  <!-- 3. EDIFICIO -->
+  <div class="card" style="border-left-color: var(--info);">
+    <div class="card-header">
+      <span class="card-icon">🏚️</span>
+      <span class="card-tag" style="color: var(--info);">¿Entro al edificio?</span>
+    </div>
+
+    <div class="inset" style="background: rgba(230,57,70,.12); border: 1px solid rgba(230,57,70,.5); display:flex; gap:10px; align-items:flex-start;">
+      <span style="font-size:20px; flex-shrink:0;">⛔</span>
+      <div>
+        <div class="inset-title" style="color: var(--danger);">Regla general: de preferencia, no entres</div>
+        <p class="inset-body" style="color: var(--muted);">Si es imperativo hacerlo, verifica <strong style="color: var(--white);">todos</strong> los puntos siguientes. Basta uno presente para que el acceso sea inseguro.</p>
+      </div>
+    </div>
+
+    <p style="color: var(--muted); font-size:10px; font-weight:800; text-transform:uppercase; letter-spacing:.12em; margin-bottom:8px;">Señales que impiden el acceso:</p>
+    <ul class="cross-list">
+      <li>Grietas en columnas, vigas o estructura portante</li>
+      <li>Edificio visiblemente inclinado</li>
+      <li>Olor a gas</li>
+      <li>Suelo hundido o separado de la fachada</li>
+      <li>Humo, polvo activo o ruidos estructurales</li>
+    </ul>
+
+    <div class="inset" style="background: rgba(230,57,70,.08); border: 1px solid rgba(230,57,70,.35); margin-top:10px; margin-bottom:0;">
+      <div style="color: var(--danger); font-weight:800; font-size:11px; margin-bottom:8px; text-transform:uppercase;">🆘 Hay alguien atrapado</div>
+      <ul style="list-style:none;">
+        <li style="display:flex; gap:9px; margin-bottom:5px; font-size:12.5px; line-height:1.45;"><span style="color:var(--danger);font-size:11px;margin-top:2px;flex-shrink:0;">▸</span><span><strong>No entres si el edificio es inseguro.</strong> Llama a bomberos / emergencias.</span></li>
+        <li style="display:flex; gap:9px; margin-bottom:5px; font-size:12.5px; line-height:1.45;"><span style="color:var(--danger);font-size:11px;margin-top:2px;flex-shrink:0;">▸</span><span>Habla con la víctima desde fuera: mantenerla consciente y tranquila.</span></li>
+        <li style="display:flex; gap:9px; margin-bottom:5px; font-size:12.5px; line-height:1.45;"><span style="color:var(--danger);font-size:11px;margin-top:2px;flex-shrink:0;">▸</span><span>Indica su ubicación exacta a los rescatistas.</span></li>
+      </ul>
+      <p style="color:var(--muted); font-size:11px; margin-top:9px; border-top:1px solid rgba(230,57,70,.25); padding-top:8px; line-height:1.6;">
+        Si puedes acceder con seguridad: asiste a la persona mientras llegan los bomberos. <strong style="color:var(--white);">No la muevas</strong>, salvo que no hacerlo implique un riesgo mayor e inmediato: incendio, derrumbe inminente o inundación.
+        <br><span style="color:var(--caution);">La vida prevalece sobre las funciones.</span>
+      </p>
+    </div>
+  </div>
+
+  <!-- 4. GAS -->
+  <div class="card" style="border-left-color: var(--danger);">
+    <div class="card-header">
+      <span class="card-icon">🔥</span>
+      <span class="card-tag" style="color: var(--danger);">Antes de encender luz o cocinar</span>
+    </div>
+    <div class="card-title">Verifica primero que no hay fuga de gas</div>
+    <ul style="list-style:none;">
+      <li style="display:flex;gap:9px;margin-bottom:5px;font-size:12.5px;line-height:1.45;"><span style="color:var(--caution);font-size:11px;margin-top:2px;flex-shrink:0;">▸</span><span>Abre <strong>todas</strong> las ventanas</span></li>
+      <li style="display:flex;gap:9px;margin-bottom:5px;font-size:12.5px;line-height:1.45;"><span style="color:var(--caution);font-size:11px;margin-top:2px;flex-shrink:0;">▸</span><span>Espera 2–3 minutos en silencio y huele</span></li>
+    </ul>
+    <div class="half-grid">
+      <div class="half-box" style="background: rgba(230,57,70,.1); border:1px solid rgba(230,57,70,.4);">
+        <div class="half-box-label" style="color:var(--danger);">🦨 Hueles algo raro</div>
+        <div class="half-box-body">Sal. Cierra la llave de paso exterior. Aléjate. Llama a la empresa de gas.<br><br><strong>No enciendas nada.</strong></div>
+      </div>
+      <div class="half-box" style="background: rgba(45,198,83,.1); border:1px solid rgba(45,198,83,.4);">
+        <div class="half-box-label" style="color:var(--safe);">✓ Sin olor</div>
+        <div class="half-box-body">Espera 5 minutos ventilando. Luego puedes encender con normalidad.</div>
+      </div>
+    </div>
+    <p style="color:var(--muted);font-size:11px;margin-top:9px;">El gas doméstico lleva un aditivo que lo hace oler a huevo podrido o azufre para que puedas detectarlo.</p>
+  </div>
+
+  <!-- 5. CASA -->
+  <div class="card" style="border-left-color: var(--caution);">
+    <div class="card-header">
+      <span class="card-icon">🏠</span>
+      <span class="card-tag" style="color: var(--caution);">Revisión al volver a casa</span>
+    </div>
+    <p style="color:var(--muted);font-size:11.5px;margin-bottom:10px;">Aunque parezca entera por fuera — sigue estos pasos en orden:</p>
+    <ol class="num-list">
+      <li><span class="num-badge" style="background:rgba(244,162,97,.18);color:var(--caution);">1</span> Observa desde fuera: ¿inclinada? ¿grietas en columnas?</li>
+      <li><span class="num-badge" style="background:rgba(244,162,97,.18);color:var(--caution);">2</span> Entra sin encender ninguna luz</li>
+      <li><span class="num-badge" style="background:rgba(244,162,97,.18);color:var(--caution);">3</span> Abre ventanas lo primero</li>
+      <li><span class="num-badge" style="background:rgba(244,162,97,.18);color:var(--caution);">4</span> Verifica gas (ver punto anterior)</li>
+      <li><span class="num-badge" style="background:rgba(244,162,97,.18);color:var(--caution);">5</span> Revisa columnas y vigas — no los tabiques de yeso</li>
+      <li><span class="num-badge" style="background:rgba(244,162,97,.18);color:var(--caution);">6</span> Agua en el suelo: no toques interruptores eléctricos</li>
+      <li><span class="num-badge" style="background:rgba(244,162,97,.18);color:var(--caution);">7</span> Cierra la llave de paso si hay pérdidas de agua</li>
+      <li><span class="num-badge" style="background:rgba(244,162,97,.18);color:var(--caution);">8</span> No uses el ascensor</li>
+    </ol>
+  </div>
+
+  <!-- 6. AGUA -->
+  <div class="card" style="border-left-color: var(--info);">
+    <div class="card-header">
+      <span class="card-icon">💧</span>
+      <span class="card-tag" style="color: var(--info);">El agua puede estar contaminada</span>
+    </div>
+    <div class="card-title">Aunque salga del grifo — no la consumas directamente</div>
+    <ul style="list-style:none;">
+      <li style="display:flex;gap:9px;margin-bottom:5px;font-size:12.5px;line-height:1.45;"><span style="color:var(--info);font-size:11px;margin-top:2px;flex-shrink:0;">▸</span><span>Hiérvela o añade 2 gotas de cloro por litro</span></li>
+      <li style="display:flex;gap:9px;margin-bottom:5px;font-size:12.5px;line-height:1.45;"><span style="color:var(--info);font-size:11px;margin-top:2px;flex-shrink:0;">▸</span><span>Llena recipientes cerrados mientras haya suministro</span></li>
+      <li style="display:flex;gap:9px;margin-bottom:5px;font-size:12.5px;line-height:1.45;"><span style="color:var(--info);font-size:11px;margin-top:2px;flex-shrink:0;">▸</span><span>No uses agua del grifo para limpiar heridas</span></li>
+    </ul>
+  </div>
+
+  <!-- 7. RÉPLICAS -->
+  <div class="card" style="border-left-color: var(--purple);">
+    <div class="card-header">
+      <span class="card-icon">🌊</span>
+      <span class="card-tag" style="color: var(--purple);">Las réplicas son normales</span>
+    </div>
+    <p style="color:var(--text);font-size:13px;line-height:1.55;margin-bottom:10px;">
+      Pueden ser fuertes. No entres en pánico — ese momento ya pasó.
+      <br><br>
+      <strong style="color:var(--white);">Dentro:</strong> agáchate, cúbrete bajo mesa sólida o junto a muro portante. Lejos de ventanas.<br>
+      <strong style="color:var(--white);">Fuera:</strong> lejos de edificios, cables y árboles.
+    </p>
+    <div style="background:rgba(163,127,191,.12);border:1px solid rgba(163,127,191,.38);border-radius:8px;padding:10px;color:#B8A0D4;font-size:12px;line-height:1.5;">
+      💡 <strong>Acuerda un punto de reunión familiar</strong> en espacio abierto para cuando no haya comunicación.
+    </div>
+  </div>
+
+  <!-- 8. MOCHILA -->
+  <div class="card" style="border-left-color: var(--caution);">
+    <div class="card-header">
+      <span class="card-icon">🎒</span>
+      <span class="card-tag" style="color: var(--caution);">Qué llevar al desplazarte por la zona</span>
+    </div>
+    <p style="color:var(--muted);font-size:11.5px;margin-bottom:10px;">Prepara esto antes de salir — no cuando ya estés en el camino:</p>
+
+    <p style="color:var(--caution);font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.1em;margin-bottom:7px;">Básicos de bolsillo</p>
+    <ul style="list-style:none;margin-bottom:10px;">
+      <li style="display:flex;gap:9px;margin-bottom:5px;font-size:12.5px;line-height:1.45;"><span style="color:var(--caution);font-size:11px;margin-top:2px;flex-shrink:0;">▸</span><span>Calzado cerrado + mascarilla o tela (puntos 1 y 2)</span></li>
+      <li style="display:flex;gap:9px;margin-bottom:5px;font-size:12.5px;line-height:1.45;"><span style="color:var(--caution);font-size:11px;margin-top:2px;flex-shrink:0;">▸</span><span><strong>Silbato o elemento sonoro:</strong> 3 pitidos = pido auxilio. Universal.</span></li>
+      <li style="display:flex;gap:9px;margin-bottom:5px;font-size:12.5px;line-height:1.45;"><span style="color:var(--caution);font-size:11px;margin-top:2px;flex-shrink:0;">▸</span><span>Linterna — el móvil sirve, pero reserva la batería</span></li>
+      <li style="display:flex;gap:9px;margin-bottom:5px;font-size:12.5px;line-height:1.45;"><span style="color:var(--caution);font-size:11px;margin-top:2px;flex-shrink:0;">▸</span><span>Guantes de trabajo si los tienes</span></li>
+    </ul>
+
+    <div class="divider"></div>
+
+    <p style="color:var(--caution);font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.1em;margin-bottom:7px;margin-top:10px;">Si el desplazamiento es más largo</p>
+    <ul style="list-style:none;margin-bottom:10px;">
+      <li style="display:flex;gap:9px;margin-bottom:5px;font-size:12.5px;line-height:1.45;"><span style="color:var(--caution);font-size:11px;margin-top:2px;flex-shrink:0;">▸</span><span>Agua embotellada sellada</span></li>
+      <li style="display:flex;gap:9px;margin-bottom:5px;font-size:12.5px;line-height:1.45;"><span style="color:var(--caution);font-size:11px;margin-top:2px;flex-shrink:0;">▸</span><span>Power bank cargado</span></li>
+      <li style="display:flex;gap:9px;margin-bottom:5px;font-size:12.5px;line-height:1.45;"><span style="color:var(--caution);font-size:11px;margin-top:2px;flex-shrink:0;">▸</span><span>Documentos en bolsa plástica impermeable</span></li>
+      <li style="display:flex;gap:9px;margin-bottom:5px;font-size:12.5px;line-height:1.45;"><span style="color:var(--caution);font-size:11px;margin-top:2px;flex-shrink:0;">▸</span><span>Medicamentos propios</span></li>
+      <li style="display:flex;gap:9px;margin-bottom:5px;font-size:12.5px;line-height:1.45;"><span style="color:var(--caution);font-size:11px;margin-top:2px;flex-shrink:0;">▸</span><span>Efectivo — cajeros y datáfonos pueden no funcionar</span></li>
+    </ul>
+
+    <div style="background:rgba(244,162,97,.1);border:1px solid rgba(244,162,97,.38);border-radius:8px;padding:10px;">
+      <div style="color:var(--caution);font-weight:800;font-size:11px;margin-bottom:5px;">📝 Lleva una nota escrita con:</div>
+      <div style="font-size:12px;line-height:1.6;">
+        Tu nombre · Adónde vas · Quién te puede identificar<br>
+        <span style="color:var(--muted);">Si quedas incapacitado, facilita que te identifiquen y contacten a alguien.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    Información para la autoprotección y primera intervención en emergencias · Comparte libremente<br>
+    Elaborado con fines informativos
+  </footer>
+
+</main>
+
+<script>
+  async function compartir() {
+    const url = window.location.href;
+    const datos = {
+      title: 'Guía Post-Terremoto · Venezuela',
+      text: 'Guía de autoprotección para después del terremoto: qué hacer, emergencias y búsqueda de desaparecidos.',
+      url: url,
+    };
+
+    if (navigator.share) {
+      try {
+        await navigator.share(datos);
+      } catch (e) {
+        // usuario canceló
+      }
+    } else {
+      // fallback: copiar al portapapeles
+      try {
+        await navigator.clipboard.writeText(url);
+        mostrarToast();
+      } catch (e) {
+        // fallback manual
+        const tmp = document.createElement('textarea');
+        tmp.value = url;
+        document.body.appendChild(tmp);
+        tmp.select();
+        document.execCommand('copy');
+        document.body.removeChild(tmp);
+        mostrarToast();
+      }
+    }
+  }
+
+  function mostrarToast() {
+    const toast = document.getElementById('toast');
+    toast.classList.add('visible');
+    setTimeout(() => toast.classList.remove('visible'), 2500);
+  }
+</script>
+
+</body>
+</html>
